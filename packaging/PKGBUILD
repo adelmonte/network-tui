@@ -12,7 +12,7 @@ optdepends=('nftables: sharing a connection over a hotspot'
 backup=('etc/iwd/main.conf')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('561b78433ead6422448bbd95b1ddfc9706cae3ec679f66ffa795cc6871e620b5')
+sha256sums=('983645fd65950e04653e2092500acd6b7497e564eaeeddcc878d986fbb3e055d')
 options=('!lto')
 
 prepare() {
