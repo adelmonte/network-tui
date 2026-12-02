@@ -5,4 +5,3 @@ needs = ["dbus"]
 wants = ["iwd", "nftables"]
 after = ["syslog"]
 provides = ["network"]
-log = "file"
