@@ -1,5 +1,5 @@
-//! network-tui — a terminal UI for managing network connections, and the
-//! daemon (`network-tui daemon`) that does the work.
+//! network-tui — a terminal UI for managing network connections, a client
+//! of network-daemon.
 
 mod action;
 mod app;
@@ -7,8 +7,8 @@ mod backend;
 mod cli;
 mod config;
 mod core;
-mod daemon;
 mod editor;
+mod proto;
 mod ui;
 mod view;
 
@@ -43,12 +43,6 @@ struct Cli {
 
 #[derive(Subcommand, Debug)]
 enum Command {
-    /// Run the network daemon (as root, from your service manager)
-    Daemon {
-        /// Write a newline to this file descriptor once the socket is up
-        #[arg(long, value_name = "FD")]
-        ready_fd: Option<i32>,
-    },
     /// List active connections (name, type, device)
     Status {
         /// Print only the active Wi-Fi connection's name
@@ -70,14 +64,6 @@ async fn main() -> color_eyre::Result<()> {
         Some(Command::Up { name }) => return cli::up_down(name, true).await,
         Some(Command::Down { name }) => return cli::up_down(name, false).await,
         _ => {}
-    }
-    if let Some(Command::Daemon { ready_fd }) = cli.cmd {
-        tracing_subscriber::fmt()
-            .with_max_level(if cli.verbose { tracing::Level::DEBUG } else { tracing::Level::INFO })
-            .with_target(false)
-            .with_writer(std::io::stderr)
-            .init();
-        return daemon::run(ready_fd).await;
     }
     if cli.print_default_config {
         print!("{DEFAULT_TOML}");

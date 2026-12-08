@@ -1,4 +1,4 @@
-//! Talks to the network-tui daemon over its Unix socket: one JSON [`Cmd`]
+//! Talks to network-daemon over its Unix socket: one JSON [`Cmd`]
 //! per line out, one JSON [`Ev`] per line in. Reconnects on its own, so the
 //! app survives the daemon restarting.
 
@@ -26,14 +26,14 @@ async fn run(mut cmds: UnboundedReceiver<Cmd>, ev: UnboundedSender<Ev>) {
                 if !session(stream, &mut cmds, &ev).await {
                     return;
                 }
-                let _ = ev.send(Ev::Unavailable("Lost the connection to the network-tui daemon — reconnecting…".into()));
+                let _ = ev.send(Ev::Unavailable("Lost the connection to network-daemon — reconnecting…".into()));
             }
             Err(e) => {
                 if !told {
                     told = true;
                     let hint = match e.kind() {
                         std::io::ErrorKind::NotFound | std::io::ErrorKind::ConnectionRefused => {
-                            "The daemon isn't running. Start it with: sudo svctrl start network-tui"
+                            "The daemon isn't running. Start it with: sudo svctrl start network-daemon"
                         }
                         std::io::ErrorKind::PermissionDenied => "Permission denied on the daemon's socket.",
                         _ => "Can't reach the daemon.",

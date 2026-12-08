@@ -784,7 +784,7 @@ fn help_rows(app: &App) -> Vec<HelpRow> {
     rows.push(HelpRow::Section("Files".into()));
     rows.push(HelpRow::Text(format!("config  {}", app.cfg_path.display())));
     rows.push(HelpRow::Text(format!("log     {}", crate::core::logging::log_dir(crate::config::APP).join("network-tui.log").display())));
-    rows.push(HelpRow::Text("Profiles are kept by the daemon in /var/lib/network-tui/profiles (Wi-Fi is mirrored to /var/lib/iwd).".into()));
+    rows.push(HelpRow::Text("Profiles are kept by network-daemon in /var/lib/network-daemon/profiles (Wi-Fi is mirrored to /var/lib/iwd).".into()));
     rows
 }
 
