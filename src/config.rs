@@ -39,15 +39,15 @@ new_profile_mac = "stable"
 
 [theme]
 # preset = "dark"        # "dark" or "mono". The NO_COLOR env var also forces mono.
-# accent = "#a6e3a1"
+# accent = "green"
 # fg = "reset"
-# dim = "#6c7086"
-# border = "#45475a"
-# selection = "#313244"
-# ok = "#a6e3a1"
-# warn = "#f9e2af"
-# error = "#f38ba8"
-# info = "#89dceb"
+# dim = "gray"
+# border = "darkgray"
+# selection = "darkgray"
+# ok = "green"
+# warn = "yellow"
+# error = "red"
+# info = "cyan"
 
 [keys]
 # Rebind any action: action_name = ["key", "another-key"]. [] unbinds.
