@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('network-daemon' 'gcc-libs' 'glibc')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('9fd3e982b5a347ba4e64f6bc80a51c3589f0c16bd5554f6fe4328eeb91e95643')
+sha256sums=('fd0bd641c591a0221c86ae3e6661ff4e064bc6361dcec8131c81e743a9b9a286')
 options=('!lto')
 
 prepare() {
