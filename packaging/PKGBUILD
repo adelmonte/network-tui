@@ -1,6 +1,6 @@
 # Maintainer: adelmonte
 pkgname=network-tui
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=1
 pkgdesc='Terminal UI for network-daemon: Wi-Fi, Ethernet, WireGuard, OpenVPN'
 arch=('x86_64')
